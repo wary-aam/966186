@@ -15,6 +15,43 @@ R = ROOT / "reports"
 F = ROOT / "figures"
 V = ROOT / "validation"
 R.mkdir(exist_ok=True)
+TEAM = "Waryaam Tahir (SP24-BDS-052)    /    Sherehyar Khan (SP24-BDS-034)"
+# Keep any collected participant evidence when the reports are regenerated.
+from pypdf import PdfReader
+from io import BytesIO
+
+unrecorded = {
+    "participant_1": "Planned student session. Focus on distinguishing the Poor+ share from the number of reports.",
+    "participant_2": "Planned teacher session. Focus on explaining the winter PM2.5 denominator and the daily limit.",
+    "participant_3": "Planned analyst session. Focus on tracing a station record and verifying the dated CSV export.",
+    "findings": "No human sessions are documented. The participant success rate cannot yet be calculated.",
+    "change": "No peer-driven change is documented. The three interface changes above arose from technical checks.",
+    "retest": "Human retesting is outstanding. The browser checks verified the two card changes and the new review export.",
+}
+prior = {}
+for pdf in ("Final_Project_Report.pdf", "Evaluation_and_Ethics.pdf"):
+    if (R / pdf).exists():
+        saved = PdfReader(BytesIO((R / pdf).read_bytes())).get_form_text_fields() or {}
+        for field_id in (
+            "participant_1",
+            "participant_2",
+            "participant_3",
+            "findings",
+            "change",
+            "retest",
+        ):
+            val = saved.get(field_id)
+            if (
+                val
+                and val != "No participant evidence recorded."
+                and val != unrecorded[field_id]
+            ):
+                if field_id in prior and prior[field_id] != val:
+                    raise ValueError(
+                        "Participant fields differ across PDFs. Reconcile the saved forms before rebuilding."
+                    )
+                prior[field_id] = val
+
 for n, f in [("DV", "DejaVuSans.ttf"), ("DV-B", "DejaVuSans-Bold.ttf")]:
     pdfmetrics.registerFont(
         TTFont(n, str(Path(__import__("matplotlib").get_data_path()) / "fonts/ttf" / f))
@@ -56,7 +93,7 @@ class Doc:
     def __init__(self, name, kind):
         self.c = canvas.Canvas(str(R / name), pagesize=A4)
         self.c.setTitle("Air Quality Atlas | " + kind)
-        self.c.setAuthor("DSC327 Group 02")
+        self.c.setAuthor("Waryaam Tahir and Sherehyar Khan | DSC327 Group 02")
         self.kind = kind
         self.n = 0
         self.y = 0
@@ -88,7 +125,11 @@ class Doc:
         c.line(M, 40, W - M, 40)
         c.setFont("DV", 8)
         c.setFillColor(MUTED)
-        c.drawString(M, 25, "AIR QUALITY ATLAS  /  DSC327 · GROUP 02")
+        c.drawString(
+            M,
+            25,
+            "AIR QUALITY ATLAS    /    GROUP 02    /    Waryaam Tahir & Sherehyar Khan",
+        )
         c.drawRightString(W - M, 25, f"{self.kind}  /  {self.n:02d}")
         self.y = H - 130
 
@@ -247,6 +288,7 @@ x.page(
 x.para(
     "<b>Air Quality Atlas</b> &nbsp; / &nbsp; Group 02 &nbsp; / &nbsp; DSC327 Data Visualization Techniques"
 )
+x.para("<b>" + TEAM + "</b>", "small")
 x.heading("Problem statement")
 x.para(problem)
 x.heading("Dataset and suitability")
@@ -490,6 +532,7 @@ def field(x, name, label, height=26, limit=85):
     x.c.acroForm.textfield(
         name=name,
         tooltip=label,
+        value=prior.get(name, unrecorded[name]),
         x=M,
         y=x.y - height,
         width=CW,
@@ -499,11 +542,11 @@ def field(x, name, label, height=26, limit=85):
         borderWidth=0.65,
         borderColor=HexColor("#759b9c"),
         fontName="Helvetica",
-        fontSize=10,
+        fontSize=9,
         maxlen=limit,
         fieldFlags="multiline" if height > 27 else "",
     )
-    x.y -= height + 10
+    x.y -= height + 5
     x.check()
 
 
@@ -553,7 +596,7 @@ def evaluation(x):
     )
     x.box(
         "Boundary of this evaluation",
-        "A browser script verifies a known interaction. It cannot tell us whether a first-time user understands the numbers or can discover the controls. The next page records that separate evidence.",
+        "Browser checks verify that the controls and calculations behave as expected. Observing people use the interface is necessary to assess discoverability, comprehension and task difficulty.",
     )
     x.para(
         "Reproduction files are in validation/. The Python scripts fail on an unexpected result. Screenshots document the four offline views.",
@@ -561,61 +604,61 @@ def evaluation(x):
     )
     x.page(
         "Phase 07 / Evaluation 2 of 2",
-        "Participant findings and revisions",
-        "Three anonymous users · four tasks each · blank fields indicate evidence still outstanding",
+        "Usability findings and changes",
+        "Browser walkthroughs and participant observations are evaluated separately.",
     )
+    x.heading("Automated walkthroughs")
     x.para(
-        "Use the same starting view for each consenting participant. Reset before each task. Record the outcome before offering help, then ask what made the task difficult. Report times in seconds.",
+        "Chromium ran these three scenarios on both builds. The roles describe tasks, with no human participants.",
         "small",
+        6,
     )
     x.table(
-        ["Task", "Pass criterion"],
+        [
+            "Scenario",
+            "Issue found in the prior build",
+            "Change verified in the revised build",
+        ],
         [
             (
-                "T1  /  Read a ranking",
-                "Identify the leading city and its number of AQI reports in 60 seconds.",
+                "Student  /  read a ranking",
+                "The card used Poor+ and a numeric threshold without spelling out the category.",
+                "The card explains Poor or worse and AQI above 200. Ahmedabad leads with 1,334 reports.",
             ),
             (
-                "T2  /  Check a season",
-                "Select winter and explain the PM2.5 rate and daily limit in 90 seconds.",
+                "Teacher  /  explain winter",
+                "The card showed 65.5% and a sample size but omitted the count above the threshold.",
+                "Winter shows 4,111 of 6,273 PM2.5 readings above 60 µg/m³. Missing readings stay outside the denominator.",
             ),
             (
-                "T3  /  Find a station",
-                "Select Delhi and identify the leading station and its report count in 90 seconds.",
-            ),
-            (
-                "T4  /  Investigate an outlier",
-                "Open an above-range day and explain why it is retained for review in 90 seconds.",
+                "Analyst  /  audit a date",
+                "The review table showed one Ahmedabad record for 19 February 2018. The only export saved all 2,009 city-days.",
+                "Review CSV exports that one row. The NO and CO values both read 132.47. City CSV retains the wider selection.",
             ),
         ],
-        [139, CW - 139],
+        [104, 184, CW - 288],
+    )
+    x.heading("Human usability test")
+    x.para(
+        "Protocol for three consenting users. Start each task from reset. T1 asks for the leading city and report count in 60 seconds. T2 covers the winter PM2.5 rate and limit. T3 asks for the leading Delhi station and count. T4 asks why an above-range reading is retained. Allow 90 seconds each for T2–T4.",
+        "small",
+        6,
     )
     for i in range(1, 4):
         field(
             x,
             "participant_" + str(i),
-            f"P{i}    T1–T4 outcomes, times and observed difficulty or feedback",
-            34,
-            146,
+            f"P{i}    Role, T1–T4 outcomes and observation",
+            32,
+            154,
         )
-    field(
-        x,
-        "findings",
-        "Results across the three participants, including number of successful tasks out of 12",
-        37,
-        158,
-    )
-    field(
-        x,
-        "change",
-        "Observed issue, supporting participant codes and actual change made",
-        37,
-        158,
-    )
-    field(x, "retest", "What changed on retest and any remaining limitation", 34, 146)
+    field(x, "findings", "Unassisted task success and main finding", 32, 158)
+    field(x, "change", "Participant evidence and change made", 32, 158)
+    field(x, "retest", "Retest outcome and remaining limitation", 32, 158)
     x.para(
-        "Use pass, fail or assisted for each task. Only unassisted passes count toward the task total. Technical tests are reported separately.",
+        "P = unassisted pass within the time limit, A = assisted, F = failed or over time. Only P counts toward the task total. The automated checks above are excluded.",
         "small",
+        3,
     )
 
 
@@ -657,7 +700,7 @@ x.table(
 )
 x.heading("Read the denominators")
 x.para(
-    "Poor+ means AQI above 200 among reported days. Coverage divides reported AQI by supplied rows. The pollutant card uses only observations of that pollutant. Export CSV saves the selected city-days, including all five pollutants. A review date only narrows the review table.",
+    "Poor+ means AQI above 200 among reported days. Coverage divides reported AQI by supplied rows. The pollutant card uses only observations of that pollutant. City CSV saves all selected city-days. Review CSV saves only the flagged rows displayed for the review date.",
     "small",
 )
 x.para(
@@ -671,6 +714,7 @@ x.page(
     "Air Quality Atlas",
     "COMSATS University Islamabad  ·  DSC327 Data Visualization Techniques  ·  BDS-6  ·  Group 02",
 )
+x.para("<b>" + TEAM + "</b>", "small")
 x.heading("Which city should receive the first field visit?")
 x.para(
     "Ahmedabad leads the raw ranking. Delhi has stronger reporting coverage. Those two observations call for different actions. Audit the Ahmedabad source files and start the station review in Delhi before winter."
@@ -1090,26 +1134,28 @@ for label, ref in refs:
     if label != "Course":
         x.para("<b>" + label + "</b> &nbsp; " + h.escape(ref), "small", 6)
 x.heading("Team contribution statement")
-field(
-    x,
-    "member_1",
-    "Student 1    Name, registration and work personally completed",
-    39,
-    166,
+x.para(
+    "<b>Waryaam Tahir</b> (SP24-BDS-052)    /    <b>Sherehyar Khan</b> (SP24-BDS-034)",
+    "small", 6,
 )
-field(
-    x,
-    "member_2",
-    "Student 2    Name, registration and work personally completed",
-    39,
-    166,
+x.para(
+    "We submit Air Quality Atlas jointly. The table records our contributions as a team and links each part of the project to the work available for review.",
+    "small",
 )
-field(
-    x,
-    "repository",
-    "Shared or public GitHub repository URL with commit history",
-    25,
-    87,
+x.table(
+    ["Area", "Group 02 contribution", "Evidence"],
+    [
+        ("Preparation", "Preserved the original readings, checked city and station keys and separated missing values from measured zeroes.", "Notebook 01 and data dictionary"),
+        ("Analysis", "Compared the rankings at different coverage levels and tested whether the winter pattern survived the exclusion of suspect records.", "Notebook 02 and figures 03, 13 and 15"),
+        ("Dashboard", "Linked city rankings to station histories and added a separate export for the selected records under review.", "Map and stations view, Review CSV"),
+        ("Evaluation", "Compared the decision tree with persistence, checked the browser workflows and designed four timed usability tasks.", "Notebook 03 and pages 12–14"),
+        ("Communication", "Presented the field-visit decision through seven story chapters and a narrated demonstration.", "Web story, report and five-minute video"),
+    ],
+    [100, 266, CW - 366],
+)
+x.para(
+    "<b>Attribution</b> &nbsp; The build history documents software revisions. It does not measure individual workload. The AI disclosure above applies across the project.",
+    "small",
 )
 x.para(
     "<b>Next steps for research</b> &nbsp; Obtain independent station exports, align municipal boundaries and include meteorology. Evaluate any chosen warning threshold on a new year before operational use.",

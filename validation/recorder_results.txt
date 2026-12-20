@@ -1,0 +1,4 @@
+PASS local assets and phone, tablet and desktop widths
+PASS incomplete session guard, task timer and fresh dashboard launch
+PASS unassisted score, over-time classification and confirmation guard
+PASS field values match across both temporary PDFs. Original reports unchanged. No external requests.

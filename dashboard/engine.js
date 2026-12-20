@@ -277,9 +277,9 @@ function render() {
     top = ranked[0];
   let cards = [
     ['Reported AQI days', fmt(obs.length), 'of ' + fmt(r.length) + ' city-days'],
-    ['Poor+ share', pct(poor), fmt(r.filter(x => x[5] === 1).length) + ' days · AQI > 200'],
+    ['Poor+ share', pct(poor), 'Poor or worse · AQI > 200 · ' + fmt(r.filter(x => x[5] === 1).length) + ' days'],
     ['Median AQI', fmt(median(vals(r, 6))), '0–500 only · reference 100'],
-    [p + ' breaches', pct(rate(pv)), '>' + limits[p] + ' µg/m³ · n = ' + fmt(pv.length)],
+    [p + ' breaches', pct(rate(pv)), fmt(pv.filter(v=>v===1).length)+' of '+fmt(pv.length)+' above '+limits[p]+' µg/m³'],
     ['AQI completeness', pct(coverage), '90% project benchmark']
   ];
   $('cards').innerHTML = cards.map(x => '<article class="kpi"><span>' + x[0] + '</span><b>' + x[1] +
@@ -477,6 +477,9 @@ function analysis(r, p, pi, bi) {
       x => [x[0], x[1], x[4], x[4] > 500 ? 'Outside 0–500' : 'Robust score ' + x[21].toFixed(2), x[19], x[20],
         x[8]
       ]));
+    $('flagExport').disabled = !f.length;
+    $('flagExport').textContent = 'Review CSV · ' + fmt(f.length) + ' rows';
+    $('flagExport').onclick = () => downloadRows(f, 'flagged_city_days' + (selectedDate ? '_' + selectedDate : '') + '.csv');
     $('review').scrollTop = 0
   }
   $('flagdate').onchange = e => review(e.target.value);
@@ -727,13 +730,14 @@ $('trace').onclick = () => {
     block: 'center'
   })
 };
-$('export').onclick = () => {
-  let rows = [COLUMNS, ...selected],
+$('export').onclick = () => downloadRows(selected,'selected_city_days.csv');
+function downloadRows(source,filename) {
+  let rows = [COLUMNS, ...source],
     a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([rows.map(x => x.map(v => v ?? '').join(',')).join('\r\n')], {
     type: 'text/csv'
   }));
-  a.download = 'selected_city_days.csv';
+  a.download = filename;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000)
 };

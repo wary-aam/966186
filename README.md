@@ -4,11 +4,18 @@ COMSATS University Islamabad · BDS-6 · DSC327 Data Visualization Techniques ·
 
 **Extract the entire ZIP and open START_HERE.html.** Chrome and Edge can run the main dashboard without a server, account, internet connection or API key. Keep the folders together for links to the story, guide and reports.
 
+| Team member | Registration |
+|---|---|
+| Waryaam Tahir | SP24-BDS-052 |
+| Sherehyar Khan | SP24-BDS-034 |
+
+The team contribution statement is on page 15 of the final report. Group 02 is credited jointly for the submitted analysis and software. Tools and AI assistance are listed in SOURCE_NOTES.md.
+
 ## A 90-second walkthrough
 
 1. Open **Overview**. Ahmedabad leads at 81.9%, with AQI on 66.4% of its supplied rows. Check **≥90% complete**. Delhi now leads. Only the ranking uses that optional rule.
 2. Select **Delhi**, then **Winter**. The Poor+ share is 94.3% of 511 reports. Use **Reset all** before comparing cities again.
-3. Open **Pollutants**. The paired comparison shows both particle limits exceeded together on 2,947 of 3,266 measured Poor+ city-days. A heatmap cell applies city and season together. Export CSV retains the filter scope and five pollutant columns.
+3. Open **Pollutants**. The paired comparison shows both particle limits exceeded together on 2,947 of 3,266 measured Poor+ city-days. A heatmap cell applies city and season together. City CSV retains the filter scope and five pollutant columns. Review CSV saves just the flagged rows shown for the selected date.
 4. In **Map & stations**, choose Delhi and select **DL028** to inspect its monthly history.
 5. **Evidence lab** uses separate fixed samples. Exclude Ahmedabad and AQI above 500. Winter still leads monsoon, 40.2% to 6.0%. Try 20% on the model control. Review demand increases and missed days decrease.
 
@@ -54,36 +61,34 @@ python src/build_offline.py
 python -m playwright install chromium
 python validation/browser_test.py
 python validation/dash_test.py
+python validation/role_walkthroughs.py
 python src/build_reports.py
 python validation/story_test.py
+python validation/recorder_test.py
 python validation/data_tests.py
 python validation/verify_project.py
 ```
 
-The PDF builder recreates blank editable forms. Save completed reports separately before rebuilding. The story template is in src/story_template.html. Normal notebook generation uses nbclient. Set `ATLAS_INPROCESS=1` for an in-process IPython run. For an installed Chromium executable, set `CHROMIUM_PATH` to the executable file. To recreate the synthetic narration on Linux also install FFmpeg with libx264, run `python -m pip install espeakng-loader==0.2.4`, then run `python src/build_demo.py`. The ready-to-play video requires no Python packages.
+The PDF builder preserves collected peer-test responses. If the two reports contain conflicting records, it stops before rebuilding. The story template is in src/story_template.html. Normal notebook generation uses nbclient. Set `ATLAS_INPROCESS=1` for an in-process IPython run. For an installed Chromium executable, set `CHROMIUM_PATH` to the executable file. To recreate the synthetic narration on Linux also install FFmpeg with libx264, run `python -m pip install espeakng-loader==0.2.4`, then run `python src/build_demo.py`. The ready-to-play video requires no Python packages.
 
-## Submission records
+## Evaluation
 
-Use the fillable fields on pages 14 and 15 of the final report. Record actual findings from three consenting users and the changes made, each member’s identity and contribution, and the shared GitHub link. Blank fields mean evidence has not been supplied. Save using a PDF form reader without flattening. After completing page 14, `python src/sync_evaluation.py` copies the six evaluation fields into the standalone report, or fill the standalone copy directly. The script checks for conflicting entries. Automated tests provide separate technical evidence.
+Page 14 of the final report and page 2 of Evaluation_and_Ethics.pdf distinguish automated scenarios from human observations. The three role labels are task descriptions. Human evidence is a separate requirement. The offline recorder updates both documents together.
 
-## Git history
+1. Open **Peer_Test.html** in Chrome or Edge. Ask three consenting users to try the four tasks separately. Each may have any role. The answer key is for the observer only.
+2. Record the actual outcomes, times, feedback, relevant changes and retest status. Keep the tab open until saved. No information is sent online.
+3. Choose **Save both PDFs**, select this project's **reports** folder, allow access and confirm the update. If the browser does not support folder access, use the two-file download option in the recorder. Review the saved result before sharing it.
+4. The source comparison can be repeated with `python validation/role_walkthroughs.py --compare` from the Git checkout. It compares the existing technical revision to the previous build. The test uses temporary files only.
 
-The ZIP includes a local `project_history.bundle`. It contains the supplied build history plus technical revisions. The build identities do not establish individual student authorship. A bundle is a portable Git archive. A shared GitHub URL is a separate course requirement.
+## GitHub submission
 
-From the **parent** of the extracted AirQuality_Atlas folder, restore the repository before making final changes.
-
-```bat
-git clone AirQuality_Atlas\project_history.bundle AirQuality_Atlas_repo
-cd AirQuality_Atlas_repo
-git log --oneline
-```
-
-Work in the restored folder. Set the origin to the team's own empty GitHub repository using `git remote set-url origin YOUR_GITHUB_REPOSITORY_URL`. Enter that URL in the final report. Save the filled forms in this repository, review the changes with `git status`, then make a genuine commit and push.
+The extracted project is a Git checkout on branch main, with its existing history and no configured remote. Extract the entire ZIP including the hidden .git directory. Open Command Prompt in the project folder and check `git status`. After collecting genuine peer results, add the two changed reports and any actual interface revisions. Use the team's own Git identity.
 
 ```bat
 git add reports
-git commit -m "Record team contributions and observed usability findings"
+git commit -m "Record peer testing and observed changes"
+git remote add origin https://github.com/ACCOUNT/REPOSITORY.git
 git push -u origin main
 ```
 
-Commit any actual dashboard and test changes with their files as well. Share access with the instructor and verify the URL. If you edited the extracted folder first, copy those updated files into the restored folder before committing. The Git bundle itself is excluded from the repository to avoid storing the history recursively.
+Use the URL of your own empty repository in the remote command. If the reports have already been committed, skip the first two commands. Verify that the instructor can access the shared link. A shared private repository limits exposure of the included names and registration numbers. Earlier build commits identify the software that prepared the files. They do not measure the work done by each student.

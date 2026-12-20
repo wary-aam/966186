@@ -1,0 +1,7 @@
+# Keep data exports and generated files byte-identical on Windows and Linux.
+* -text
+*.pdf binary
+*.mp4 binary
+*.png binary
+*.zip binary
+*.min.js -diff

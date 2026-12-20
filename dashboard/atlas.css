@@ -1,3 +1,6 @@
+#flagExport{width:auto;background:#006e69;color:white;border:0;padding:8px 13px}
+#flagExport:hover{background:#112f3e}
+#flagExport:disabled{background:#597174;cursor:default}
 :root{--ink:#122f3c;--paper:#f2f5f6;--teal:#006e69;--orange:#ac4317;--muted:#48616c;--line:#d6e1e4}
 body{font:15px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
 header{display:flex;align-items:center;justify-content:space-between;background:#102d3b;padding:17px max(26px,calc((100vw - 1308px)/2));border:0}

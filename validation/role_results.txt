@@ -1,0 +1,11 @@
+Prior build
+Student path | top city and denominator verified. Plain-language Poor+ definition on card: False
+Teacher path | winter PM2.5 rate and denominator verified. Exceedance numerator on card: False
+Station path | Delhi to DL028 with 1,472 reported days verified.
+Analyst path | review rows: 1 exported rows: 2009
+Team edition
+Student path | top city and denominator verified. Plain-language Poor+ definition on card: True
+Teacher path | winter PM2.5 rate and denominator verified. Exceedance numerator on card: True
+Station path | Delhi to DL028 with 1,472 reported days verified.
+Analyst path | review rows: 1 exported rows: 1
+Review CSV | exact row and date, city, NO and CO, city reset and full reset all verified.

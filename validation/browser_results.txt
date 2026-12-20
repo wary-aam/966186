@@ -1,4 +1,4 @@
-Load to trend SVG, seconds 1.37
+Load to trend SVG, seconds 1.4
 PASS overview KPIs
 PASS completeness changes leader without discarding card rows
 PASS rank selection links city and trend

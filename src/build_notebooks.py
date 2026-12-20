@@ -95,7 +95,7 @@ make(
     "01_Data_Preparation",
     [
         md(
-            "# Air Quality Atlas | 01 · Data preparation\nDSC327 · Group 02\n\n**Question:** Can city and station observations be transformed without inventing missing data?\n\nGrain: one city-date or station-date. Preserve supplied rows, audit errors, join geography/population only after unique-key checks."
+            "# Air Quality Atlas | 01 · Data preparation\n**Waryaam Tahir (SP24-BDS-052) · Sherehyar Khan (SP24-BDS-034)**\n\nDSC327 · Group 02\n\n**Question:** Can city and station observations be transformed without inventing missing data?\n\nGrain: one city-date or station-date. Preserve supplied rows, audit errors, join geography/population only after unique-key checks."
         ),
         code(setup),
         md("## 1. Load and profile the three supplied tables"),
@@ -144,7 +144,7 @@ import json
 cat = json.loads((ROOT / "figures/chart_catalog.json").read_text(encoding="utf-8"))
 cells = [
     md(
-        "# Air Quality Atlas | 02 · Exploratory visualization\n**Purpose:** answer where, when and which pollutants warrant attention. Full dataset; no blanket imputation. Each figure includes its interpretation and encoding justification."
+        "# Air Quality Atlas | 02 · Exploratory visualization\n**Waryaam Tahir (SP24-BDS-052) · Sherehyar Khan (SP24-BDS-034)**\n\n**Purpose:** answer where, when and which pollutants warrant attention. Full dataset; no blanket imputation. Each figure includes its interpretation and encoding justification."
     ),
     code(setup),
     code(
@@ -186,7 +186,7 @@ make(
     "03_Visual_Analytics_and_Decisions",
     [
         md(
-            "# Air Quality Atlas | 03 · Visual analytics and decision support\nThe visual analytics extension is transparent historical outlier screening, with drill-through to the exact city/date or station. This is not real-time monitoring or prediction."
+            "# Air Quality Atlas | 03 · Visual analytics and decision support\n**Waryaam Tahir (SP24-BDS-052) · Sherehyar Khan (SP24-BDS-034)**\n\nThe visual analytics extension is transparent historical outlier screening, with drill-through to the exact city/date or station. This is not real-time monitoring or prediction."
         ),
         code(setup),
         code(

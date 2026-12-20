@@ -12,7 +12,7 @@ raw = ROOT / "data/raw"
 clean = ROOT / "data/clean"
 reports = ROOT / "reports"
 sys.path.insert(0, str(ROOT / "src"))
-from sync_evaluation import sync
+
 from evidence import counts
 
 c = pd.read_csv(raw / "city_day.csv.zip")
@@ -116,23 +116,29 @@ with TemporaryDirectory() as folder:
     f = reports / "Final_Project_Report.pdf"
     read = PdfReader(f)
     fields = read.get_form_text_fields()
-    assert len(fields) == 9
-    writer = PdfWriter(clone_from=read)
-    for page in writer.pages[-2:]:
-        writer.update_page_form_field_values(
-            page,
-            {key: "Form verification only" for key in fields},
-            auto_regenerate=False,
+    assert len(fields) == 6
+    assert (
+        fields
+        == PdfReader(reports / "Evaluation_and_Ethics.pdf").get_form_text_fields()
+    )
+    for name in ("Waryaam Tahir", "SP24-BDS-052", "Sherehyar Khan", "SP24-BDS-034"):
+        assert name in read.pages[0].extract_text()
+        assert name in read.pages[-1].extract_text()
+        assert (
+            name in PdfReader(reports / "Project_Proposal.pdf").pages[0].extract_text()
         )
+    print("PASS team identity, registration numbers and identical evaluation fields")
+    writer = PdfWriter(clone_from=read)
+    writer.update_page_form_field_values(
+        writer.pages[-2],
+        {key: "Form verification only" for key in fields},
+        auto_regenerate=False,
+    )
     writer.write(folder / f.name)
     assert all(
         v == "Form verification only"
         for v in PdfReader(folder / f.name).get_form_text_fields().values()
     )
-    ev = "Evaluation_and_Ethics.pdf"
-    if not any(PdfReader(reports / ev).get_form_text_fields().values()):
-        shutil.copy(reports / ev, folder / ev)
-        sync(folder)
     print("PASS editable report fields in temporary copy")
 if shutil.which("ffprobe"):
     vid = next((ROOT / "demo").glob("*.mp4"))

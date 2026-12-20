@@ -135,7 +135,7 @@ app.layout = html.Div(
     [
         html.Header(
             [
-                html.Small("DSC327 · GROUP 02 · ENVIRONMENTAL INTELLIGENCE"),
+                html.Small("DSC327 · GROUP 02 · WARYAAM TAHIR & SHEREHYAR KHAN"),
                 html.H1("Air Quality Atlas"),
                 html.P(
                     "India · Historical evidence for city environment officers and public-health researchers"
