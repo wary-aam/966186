@@ -1,0 +1,27 @@
+City,State,Latitude,Longitude,Population2011,PopulationBoundary
+Amaravati,Andhra Pradesh,16.57,80.36,,
+Visakhapatnam,Andhra Pradesh,17.69,83.22,1728128.0,Visakhapatnam municipal corporation
+Guwahati,Assam,26.14,91.74,,
+Patna,Bihar,25.61,85.14,1684222.0,Patna municipal corporation
+Chandigarh,Chandigarh,30.73,76.78,,
+Delhi,Delhi,28.61,77.21,11034555.0,Delhi Municipal Corporation
+Ahmedabad,Gujarat,23.03,72.58,5577940.0,Ahmedabad municipal corporation
+Gurugram,Haryana,28.46,77.03,,
+Jorapokhar,Jharkhand,23.7,86.41,,
+Bengaluru,Karnataka,12.97,77.59,8443675.0,Greater Bangalore BBMP
+Ernakulam,Kerala,9.98,76.28,,
+Kochi,Kerala,9.93,76.27,,
+Thiruvananthapuram,Kerala,8.52,76.94,,
+Bhopal,Madhya Pradesh,23.26,77.41,1798218.0,Bhopal municipal corporation
+Mumbai,Maharashtra,19.08,72.88,12442373.0,Greater Mumbai municipal corporation
+Shillong,Meghalaya,25.58,91.89,,
+Aizawl,Mizoram,23.73,92.72,,
+Brajrajnagar,Odisha,21.82,83.92,,
+Talcher,Odisha,20.95,85.23,,
+Amritsar,Punjab,31.63,74.87,1132383.0,Amritsar municipal corporation
+Jaipur,Rajasthan,26.91,75.79,3046163.0,Jaipur municipal corporation
+Chennai,Tamil Nadu,13.08,80.27,4646732.0,Chennai municipal corporation
+Coimbatore,Tamil Nadu,11.02,76.96,1050721.0,Coimbatore municipal corporation
+Hyderabad,Telangana,17.39,78.49,6615348.0,Greater Hyderabad GHMC
+Lucknow,Uttar Pradesh,26.85,80.95,2817105.0,Lucknow municipal corporation
+Kolkata,West Bengal,22.57,88.36,4496694.0,Kolkata municipal corporation

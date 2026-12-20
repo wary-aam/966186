@@ -1,0 +1,78 @@
+[
+  {
+    "table": "city_day",
+    "raw_rows": 29531,
+    "clean_rows": 29531,
+    "invalid_dates": 0,
+    "duplicate_keys": 0,
+    "negative_to_missing": {
+      "PM2.5": 0,
+      "PM10": 0,
+      "NO": 0,
+      "NO2": 0,
+      "NOx": 0,
+      "NH3": 0,
+      "CO": 0,
+      "SO2": 0,
+      "O3": 0,
+      "Benzene": 0,
+      "Toluene": 0,
+      "Xylene": 0,
+      "AQI": 0
+    },
+    "missing": {
+      "PM2.5": 4598,
+      "PM10": 11140,
+      "NO": 3582,
+      "NO2": 3585,
+      "NOx": 4185,
+      "NH3": 10328,
+      "CO": 2059,
+      "SO2": 3854,
+      "O3": 4022,
+      "Benzene": 5623,
+      "Toluene": 8041,
+      "Xylene": 18109,
+      "AQI": 4681
+    },
+    "above500": 543
+  },
+  {
+    "table": "station_day",
+    "raw_rows": 108035,
+    "clean_rows": 108035,
+    "invalid_dates": 0,
+    "duplicate_keys": 0,
+    "negative_to_missing": {
+      "PM2.5": 0,
+      "PM10": 0,
+      "NO": 0,
+      "NO2": 0,
+      "NOx": 0,
+      "NH3": 0,
+      "CO": 0,
+      "SO2": 0,
+      "O3": 0,
+      "Benzene": 0,
+      "Toluene": 0,
+      "Xylene": 0,
+      "AQI": 0
+    },
+    "missing": {
+      "PM2.5": 21625,
+      "PM10": 42706,
+      "NO": 17106,
+      "NO2": 16547,
+      "NOx": 15500,
+      "NH3": 48105,
+      "CO": 12998,
+      "SO2": 25204,
+      "O3": 25568,
+      "Benzene": 31455,
+      "Toluene": 38702,
+      "Xylene": 85137,
+      "AQI": 21010
+    },
+    "above500": 1883
+  }
+]

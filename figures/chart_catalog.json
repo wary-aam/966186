@@ -1,0 +1,86 @@
+[
+  {
+    "file": "01_histogram.png",
+    "title": "Most valid-range AQI readings cluster below 200",
+    "insight": "Median valid-range AQI = 116; 543 readings above 500 are kept separately.",
+    "encoding": "Equal-width 25-point bins show distribution without hiding the threshold."
+  },
+  {
+    "file": "02_boxplot.png",
+    "title": "Winter and post-monsoon show higher AQI distributions",
+    "insight": "Winter has the highest pooled Poor+ share (43.0%); monsoon has 10.6%.",
+    "encoding": "Boxes encode median, quartiles and spread; points retain outliers within the valid range."
+  },
+  {
+    "file": "03_city_rank.png",
+    "title": "Ahmedabad leads reported Poor+ share; Delhi follows",
+    "insight": "Ahmedabad 81.9% (n=1,334; 412 values above 500); Delhi 65.1% (n=1,999).",
+    "encoding": "Sorted horizontal bars use a common zero baseline; ≥30 observations for ranking."
+  },
+  {
+    "file": "04_scatter.png",
+    "title": "PM2.5 and AQI tend to rise together",
+    "insight": "Pearson r=0.83 on paired valid-range AQI and PM2.5 observations; not a causal estimate.",
+    "encoding": "Position on two continuous scales and transparency reveal association and density."
+  },
+  {
+    "file": "05_correlation.png",
+    "title": "Particulate matter has the strongest AQI associations",
+    "insight": "PM10 r=0.86 and PM2.5 r=0.83; pairwise samples differ and AQI is derived from pollutants.",
+    "encoding": "Diverging, fixed -1 to +1 color scale plus numbers preserve sign and magnitude."
+  },
+  {
+    "file": "06_trend.png",
+    "title": "Recurring peaks are visible in the pooled monthly risk series",
+    "insight": "The annual pooled rate fell from 41.9% in 2015 to 10.4% in partial 2020; the monitored city mix changed.",
+    "encoding": "Time on x-axis and lines communicate seasonality; no future extrapolation."
+  },
+  {
+    "file": "07_bubble.png",
+    "title": "Large cities do not necessarily have the highest risk",
+    "insight": "Only 14 of 26 cities match the population lookup; population is context, not exposure.",
+    "encoding": "Bubble area encodes reported AQI days; x population, y risk (advanced multivariate chart)."
+  },
+  {
+    "file": "08_treemap.png",
+    "title": "Poor+ observations are concentrated in a handful of cities",
+    "insight": "6,456 Poor+ observations in total; counts reflect monitoring duration as well as risk.",
+    "encoding": "Hierarchical slice-and-dice treemap: state parent width and city child area encode count."
+  },
+  {
+    "file": "09_map.png",
+    "title": "High reported risk clusters in several northern cities",
+    "insight": "Point map locates observed cities, not continuous national pollution; city centres are approximate.",
+    "encoding": "Position encodes geographic location; marker area shows observed AQI count, hue shows risk."
+  },
+  {
+    "file": "10_season_heatmap.png",
+    "title": "PM2.5 exceedances vary by city and season",
+    "insight": "Pooled PM2.5 breach rate is 65.5% in winter and 13.5% in monsoon.",
+    "encoding": "Fixed sequential palette on a city × season grid; blank means missing evidence."
+  },
+  {
+    "file": "11_pollutants.png",
+    "title": "PM10 and PM2.5 dominate measured exceedances",
+    "insight": "PM10: 47.2% overall / 96.2% on Poor+ days; PM2.5: 39.0% / 89.3%. Separate observed denominators.",
+    "encoding": "Grouped bars compare like-for-like rate definitions across pollutants; no causal attribution."
+  },
+  {
+    "file": "12_missingness.png",
+    "title": "Missing readings are uneven across pollutants",
+    "insight": "AQI is missing on 15.9% of rows; Xylene on 61.3%; PM10 on 37.7%.",
+    "encoding": "Sorted bar length supports data quality comparison; missing is not zero."
+  },
+  {
+    "file": "13_anomalies.png",
+    "title": "Extreme AQI values warrant source verification",
+    "insight": "583 city-days flagged; 543 outside the official range and 40 robust high anomalies within range.",
+    "encoding": "Time and value retain the extreme observations; separate colors identify the review rule."
+  },
+  {
+    "file": "14_station.png",
+    "title": "Delhi station-level data reveal local variation",
+    "insight": "DL028 has 79.1% Poor+ across 1,472 AQI observations; DL002 has 76.2% across 1,583.",
+    "encoding": "Horizontal bars compare station-day rates, a distinct grain from city-day rates."
+  }
+]
