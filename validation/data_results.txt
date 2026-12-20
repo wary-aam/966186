@@ -1,0 +1,22 @@
+PASS: city row count
+PASS: station row count
+PASS: city grain
+PASS: station grain
+PASS: 26 cities and 110 observed stations
+PASS: complete state/coordinate join
+PASS: 14 municipal population matches
+PASS: reported AQI 24850
+PASS: Poor+ count and denominator
+PASS: valid AQI range and median
+PASS: 543 above range, 583 review flags
+PASS: bucket consistency
+PASS: no imputed missing AQI
+PASS: PM2.5 measured denominator and thresholds
+PASS: PM10 measured denominator and thresholds
+PASS: NO2 measured denominator and thresholds
+PASS: SO2 measured denominator and thresholds
+PASS: NH3 measured denominator and thresholds
+PASS: 01_Data_Preparation.ipynb all code executed and error free
+PASS: 02_Exploratory_Visualization.ipynb all code executed and error free
+PASS: 03_Visual_Analytics_and_Decisions.ipynb all code executed and error free
+21 checks passed.

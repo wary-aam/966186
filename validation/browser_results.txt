@@ -1,0 +1,2 @@
+PASS (completed baseline run): offline browser load, baseline KPIs, city/state/pollutant filters, three views, station detail, reset, CSV export; no JS errors.
+Extended actual-click automation was attempted but timed out in this browser environment; manually verify plot-click cross-filter and anomaly drill-in before submission.
