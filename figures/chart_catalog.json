@@ -39,7 +39,7 @@
     "file": "07_bubble.png",
     "title": "Large cities do not necessarily have the highest risk",
     "insight": "Only 14 of 26 cities match the population lookup; population is context, not exposure.",
-    "encoding": "Bubble area encodes reported AQI days; x population, y risk (advanced multivariate chart)."
+    "encoding": "Bubble area encodes reported AQI days; x population, y rate (advanced multivariate chart)."
   },
   {
     "file": "08_treemap.png",
@@ -82,5 +82,17 @@
     "title": "Delhi station-level data reveal local variation",
     "insight": "DL028 has 79.1% Poor+ across 1,472 AQI observations; DL002 has 76.2% across 1,583.",
     "encoding": "Horizontal bars compare station-day rates, a distinct grain from city-day rates."
+  },
+  {
+    "file": "15_sensitivity.png",
+    "title": "The winter gap survives both data checks",
+    "insight": "With Ahmedabad and AQI above 500 excluded, 40.2% of winter reports versus 6.0% of monsoon reports were Poor+.",
+    "encoding": "Paired markers show seasonal gaps on a common percentage scale. Other cities excludes Ahmedabad. Both checks also removes readings above 500."
+  },
+  {
+    "file": "16_paired_particles.png",
+    "title": "Both particle limits were exceeded on nine in ten paired days",
+    "insight": "Of 6,456 Poor+ days, only 3,266 had both readings. The two limits were crossed together on 2,947.",
+    "encoding": "Mutually exclusive categories use the same denominator. Direct count labels make the small single-pollutant groups visible."
   }
 ]

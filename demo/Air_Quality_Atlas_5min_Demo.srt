@@ -1,0 +1,79 @@
+1
+00:00:00,000 --> 00:00:15,000
+One ranking suggests Ahmedabad. A stricter comparison points to Delhi. This demonstration shows how reporting gaps change the decision, using historical measurements from twenty six Indian cities.
+
+2
+00:00:15,000 --> 00:00:30,000
+The archive contains twenty nine thousand five hundred and thirty one city-days. The air quality index exists for eighty four percent of them. Missing reports must never count as clean air.
+
+3
+00:00:30,000 --> 00:00:45,000
+Poor plus means a reported index above two hundred. Ahmedabad leads at eighty one point nine percent. But only two thirds of its supplied days have an index.
+
+4
+00:00:45,000 --> 00:01:00,000
+Switch on the ninety percent completeness check for the ranking. Delhi now leads. The cards still describe the full selection, so the change comes from eligibility alone.
+
+5
+00:01:00,000 --> 00:01:15,000
+Click Delhi in the ranking. Its monthly history and season breakdown change together. Winter reached ninety four point three percent Poor plus, compared with twenty six point six percent in monsoon.
+
+6
+00:01:15,000 --> 00:01:30,000
+Select Winter on the seasonal chart. Four hundred and eighty two of five hundred and eleven Delhi winter reports exceeded two hundred. The repeated peaks justify planning ahead of winter.
+
+7
+00:01:30,000 --> 00:01:45,000
+Reset the filters. The band chart keeps missing days separate. The monthly line also makes a useful warning visible. The first peak represents only thirty four reported city-days.
+
+8
+00:01:45,000 --> 00:02:00,000
+Open Pollutants. P M ten exceeds its daily limit on forty seven percent of measured days. P M two point five crosses its own limit on thirty nine percent.
+
+9
+00:02:00,000 --> 00:02:15,000
+Choose the P M ten bar. The fourth card, seasonal grid and distribution now use that pollutant. A blank cell means the measurements needed for the rate are unavailable.
+
+10
+00:02:15,000 --> 00:02:30,000
+On three thousand two hundred and sixty six Poor plus days, both particles were measured. Both limits were exceeded together on ninety percent of those days. Adding the two rates would double count them.
+
+11
+00:02:30,000 --> 00:02:45,000
+Select the Delhi winter cell. The city and season controls update together. Export the selected city-days to verify the denominators. A daily threshold comparison cannot establish annual site compliance.
+
+12
+00:02:45,000 --> 00:03:00,000
+Reset and inspect the review chart. Five hundred and forty three values exceed the official range. Forty other readings are unusually high compared with their own city's history.
+
+13
+00:03:00,000 --> 00:03:15,000
+On February nineteenth, twenty eighteen, Ahmedabad reports an index of two thousand forty nine. Nitric oxide and carbon monoxide show exactly the same number despite different units. This deserves a source check.
+
+14
+00:03:15,000 --> 00:03:30,000
+Open the geographic view. The map shows approximate city centres. Colour represents the Poor plus share. The neighbouring chart adds municipal population for fourteen cities with matched census records.
+
+15
+00:03:30,000 --> 00:03:45,000
+Select Delhi. Punjabi Bagh station, D L zero two eight, leads the eligible stations. It reports seventy nine percent Poor plus over fourteen hundred and seventy two station-days.
+
+16
+00:03:45,000 --> 00:04:00,000
+Click the station identifier to see its monthly pattern. Station readings are a separate series. Joining every station row directly to a city-day would multiply observations and distort the city ranking.
+
+17
+00:04:00,000 --> 00:04:15,000
+In Evidence lab, compare the two source fields. They match on ninety four percent of paired Ahmedabad days. Across the other cities, only five pairs match. Verify the original logs before assigning blame.
+
+18
+00:04:15,000 --> 00:04:30,000
+Remove Ahmedabad and all readings above five hundred in this scenario. The winter rate remains forty percent versus six percent in monsoon. The seasonal priority survives both checks.
+
+19
+00:04:30,000 --> 00:04:45,000
+We trained a small decision tree through twenty eighteen and tested it on twenty nineteen. At the default threshold its F one score narrowly trails repeating yesterday. Almost all split importance comes from yesterday's index.
+
+20
+00:04:45,000 --> 00:05:00,000
+Lowering the threshold catches more Poor plus days but produces four hundred and fifty false flags. Keep the simple benchmark, investigate the source records, and prepare monitoring teams before winter.

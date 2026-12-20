@@ -1,0 +1,17 @@
+PASS raw-to-clean original columns city
+PASS raw-to-clean original columns station
+PASS cross-field match rates and station source check
+PASS same-day particulate counts
+PASS seasonal sensitivity sample and totals
+PASS holdout dates, preceding calendar days, precision, recall, F1 and threshold counts
+PASS all 16 figures embedded, captioned and justified
+PASS problem statement word count 190
+PASS Project_Proposal 2 pages
+PASS User_Guide 1 pages
+PASS Final_Project_Report 15 pages
+PASS Data_Story_Report 7 pages
+PASS Evaluation_and_Ethics 2 pages
+PASS Data_Dictionary 4 pages
+Copied and verified all six evaluation entries.
+PASS editable report fields in temporary copy
+PASS five-minute video and audio streams [{'codec_name': 'h264', 'duration': '300.000000'}, {'codec_name': 'aac', 'duration': '300.001333'}]

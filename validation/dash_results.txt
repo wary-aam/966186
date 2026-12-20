@@ -1,0 +1,4 @@
+PASS native Dash layout, callbacks and baseline metrics
+PASS native rank click filters Ahmedabad
+PASS native reset, analytical view, PM10 cross-filter
+PASS native map, station table and export with no HTTP or JS errors

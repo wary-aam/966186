@@ -1,0 +1,5 @@
+PASS local links START_HERE.html
+PASS local links story.html
+PASS local links dashboard/Air_Quality_Atlas.html
+PASS seven chapters, alternative text, interactive threshold and evidence link
+PASS desktop and phone widths, no JavaScript errors

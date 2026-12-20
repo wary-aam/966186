@@ -1,2 +1,33 @@
-PASS (completed baseline run): offline browser load, baseline KPIs, city/state/pollutant filters, three views, station detail, reset, CSV export; no JS errors.
-Extended actual-click automation was attempted but timed out in this browser environment; manually verify plot-click cross-filter and anomaly drill-in before submission.
+Load to trend SVG, seconds 1.37
+PASS overview KPIs
+PASS completeness changes leader without discarding card rows
+PASS rank selection links city and trend
+PASS state constrains city list
+PASS year range
+PASS reversed dates handled
+PASS winter links all cards
+PASS all flagged rows and paired PM data
+PASS pollutant bar updates KPI and distribution
+PASS heatmap cell cross-filters both dimensions
+PASS CSV export contains only 511 Delhi winter rows
+PASS anomaly point filters the table
+PASS map marker to stations
+PASS station to monthly record
+PASS strict sample
+PASS model threshold
+PASS investigation link
+PASS empty selection
+PASS no horizontal page overflow, width 390 tab 1
+PASS no horizontal page overflow, width 390 tab 2
+PASS no horizontal page overflow, width 390 tab 3
+PASS no horizontal page overflow, width 390 tab 4
+PASS no horizontal page overflow, width 768 tab 1
+PASS no horizontal page overflow, width 768 tab 2
+PASS no horizontal page overflow, width 768 tab 3
+PASS no horizontal page overflow, width 768 tab 4
+PASS no horizontal page overflow, width 1150 tab 1
+PASS no horizontal page overflow, width 1150 tab 2
+PASS no horizontal page overflow, width 1150 tab 3
+PASS no horizontal page overflow, width 1150 tab 4
+PASS no JS exceptions []
+PASS offline open without external requests

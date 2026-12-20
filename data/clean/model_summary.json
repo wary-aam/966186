@@ -1,0 +1,69 @@
+{
+  "train": 11479,
+  "test": 6359,
+  "cities": 22,
+  "poor": 1170,
+  "baseline": {
+    "hits": 931,
+    "false_alarms": 234,
+    "misses": 239,
+    "correct_negatives": 4955,
+    "precision": 0.7991416309012875,
+    "recall": 0.7957264957264957,
+    "f1": 0.7974304068522484
+  },
+  "thresholds": {
+    "20": {
+      "hits": 1048,
+      "false_alarms": 450,
+      "misses": 122,
+      "correct_negatives": 4739,
+      "precision": 0.6995994659546061,
+      "recall": 0.8957264957264958,
+      "f1": 0.7856071964017991
+    },
+    "35": {
+      "hits": 1013,
+      "false_alarms": 334,
+      "misses": 157,
+      "correct_negatives": 4855,
+      "precision": 0.7520415738678545,
+      "recall": 0.8658119658119658,
+      "f1": 0.8049264998013508
+    },
+    "50": {
+      "hits": 926,
+      "false_alarms": 230,
+      "misses": 244,
+      "correct_negatives": 4959,
+      "precision": 0.801038062283737,
+      "recall": 0.7914529914529914,
+      "f1": 0.7962166809974205
+    },
+    "65": {
+      "hits": 809,
+      "false_alarms": 122,
+      "misses": 361,
+      "correct_negatives": 5067,
+      "precision": 0.8689581095596133,
+      "recall": 0.6914529914529914,
+      "f1": 0.7701094716801523
+    },
+    "80": {
+      "hits": 575,
+      "false_alarms": 37,
+      "misses": 595,
+      "correct_negatives": 5152,
+      "precision": 0.9395424836601307,
+      "recall": 0.49145299145299143,
+      "f1": 0.6453423120089786
+    }
+  },
+  "importance": {
+    "Yesterday": 0.991540069183654,
+    "ThreeDay": 0.008459930816346014,
+    "Change": 0.0,
+    "CoolSeason": 0.0
+  },
+  "rules": "|--- Yesterday <= 201.50\n|   |--- Yesterday <= 173.50\n|   |   |--- ThreeDay <= 158.17\n|   |   |   |--- weights: [6754.00, 153.00] class: False\n|   |   |--- ThreeDay >  158.17\n|   |   |   |--- weights: [603.00, 104.00] class: False\n|   |--- Yesterday >  173.50\n|   |   |--- Yesterday <= 185.50\n|   |   |   |--- weights: [230.00, 72.00] class: False\n|   |   |--- Yesterday >  185.50\n|   |   |   |--- weights: [186.00, 128.00] class: False\n|--- Yesterday >  201.50\n|   |--- Yesterday <= 277.50\n|   |   |--- Yesterday <= 228.50\n|   |   |   |--- weights: [215.00, 271.00] class: True\n|   |   |--- Yesterday >  228.50\n|   |   |   |--- weights: [159.00, 522.00] class: True\n|   |--- Yesterday >  277.50\n|   |   |--- ThreeDay <= 267.83\n|   |   |   |--- weights: [34.00, 174.00] class: True\n|   |   |--- ThreeDay >  267.83\n|   |   |   |--- weights: [28.00, 1846.00] class: True\n"
+}
